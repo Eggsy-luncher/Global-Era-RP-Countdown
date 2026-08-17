@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Global Era RP — countdown to the first official game play test.">
+  <title>Global Era RP | Play Test Countdown</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="overlay"></div>
+
+  <main class="page">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-logo" src="global-era-logo.png" alt="Global Era RP Logo">
+        <div>
+          <strong>GLOBAL ERA</strong>
+          <small>STATE ROLE PLAY</small>
+        </div>
+      </div>
+      <a href="admin.html" class="admin-btn">Admin Panel</a>
+    </header>
+
+    <section class="hero">
+      <div class="badge">FIRST GAME PLAY TEST</div>
+      <h1>GLOBAL ERA RP</h1>
+      <p class="subtitle">The first Global Era RP game play test is coming.</p>
+
+      <div id="status" class="status">Loading launch time...</div>
+
+      <div class="countdown" aria-live="polite">
+        <div class="time-box"><span id="days">00</span><label>Days</label></div>
+        <div class="colon">:</div>
+        <div class="time-box"><span id="hours">00</span><label>Hours</label></div>
+        <div class="colon">:</div>
+        <div class="time-box"><span id="minutes">00</span><label>Minutes</label></div>
+        <div class="colon">:</div>
+        <div class="time-box"><span id="seconds">00</span><label>Seconds</label></div>
+      </div>
+
+      <div class="launch-card">
+        <span>PLAY TEST STARTS</span>
+        <strong id="launchDate">Not set yet</strong>
+      </div>
+
+      <a class="discord-btn" href="https://discord.gg/aSEFdRGSB" target="_blank" rel="noopener">
+        <span>◈</span> JOIN THE GLOBAL ERA RP DISCORD
+      </a>
+    </section>
+
+    <footer>
+      <p>© 2026 Global Era RP • Official Play Test Countdown</p>
+    </footer>
+  </main>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>

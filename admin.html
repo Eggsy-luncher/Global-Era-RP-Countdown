@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Global Era RP | Admin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="overlay"></div>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-logo" src="global-era-logo.png" alt="Global Era RP Logo">
+        <div>
+          <strong>GLOBAL ERA</strong>
+          <small>ADMIN CONTROL</small>
+        </div>
+      </div>
+    </header>
+
+    <section class="admin-page">
+      <div class="badge">AUTHORIZED ADMIN AREA</div>
+      <h1>PLAY TEST CONTROL</h1>
+      <p class="subtitle">Set the launch date and time for the public countdown.</p>
+
+      <div id="loginBox" class="admin-card">
+        <h2>Admin Login</h2>
+        <label for="password">Password</label>
+        <input id="password" type="password" placeholder="Enter admin password" autocomplete="off">
+        <button id="loginBtn" class="primary">Unlock Admin Panel</button>
+        <p id="loginMessage" class="message"></p>
+      </div>
+
+      <div id="controlBox" class="admin-card hidden">
+        <h2>Countdown Settings</h2>
+
+        <label for="dateInput">Play Test Date</label>
+        <input id="dateInput" type="date">
+
+        <label for="timeInput">Play Test Time (Ghana time)</label>
+        <input id="timeInput" type="time">
+
+        <button id="saveBtn" class="primary">Generate New Countdown</button>
+
+        <div class="instruction">
+          <strong>After clicking Generate:</strong>
+          <ol>
+            <li>Download the generated <code>config.js</code>.</li>
+            <li>Replace the old <code>config.js</code> in the website project.</li>
+            <li>Upload/redeploy the updated project.</li>
+            <li>The public countdown will then show the new date for everyone.</li>
+          </ol>
+        </div>
+
+        <button id="logoutBtn" class="secondary">Lock Admin Panel</button>
+        <p id="saveMessage" class="message"></p>
+      </div>
+
+      <a class="back-link" href="index.html">← Back to Countdown</a>
+    </section>
+  </main>
+
+<script>
+const ADMIN_PASSWORD = "globalera2026";
+
+const loginBox = document.getElementById("loginBox");
+const controlBox = document.getElementById("controlBox");
+const password = document.getElementById("password");
+const loginMessage = document.getElementById("loginMessage");
+
+document.getElementById("loginBtn").addEventListener("click", () => {
+  if (password.value === ADMIN_PASSWORD) {
+    loginBox.classList.add("hidden");
+    controlBox.classList.remove("hidden");
+    loginMessage.textContent = "";
+  } else {
+    loginMessage.textContent = "Incorrect password.";
+    password.value = "";
+  }
+});
+
+password.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") document.getElementById("loginBtn").click();
+});
+
+document.getElementById("logoutBtn").addEventListener("click", () => {
+  controlBox.classList.add("hidden");
+  loginBox.classList.remove("hidden");
+  password.value = "";
+});
+
+document.getElementById("saveBtn").addEventListener("click", () => {
+  const date = document.getElementById("dateInput").value;
+  const time = document.getElementById("timeInput").value;
+
+  if (!date || !time) {
+    document.getElementById("saveMessage").textContent = "Choose both a date and a time.";
+    return;
+  }
+
+  const config = `// Global Era RP shared countdown configuration.
+const PLAYTEST_CONFIG = {
+  launchDate: "${date}T${time}:00",
+  timezone: "Africa/Accra"
+};
+`;
+
+  const blob = new Blob([config], { type: "text/javascript" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "config.js";
+  a.click();
+  URL.revokeObjectURL(url);
+
+  document.getElementById("saveMessage").textContent =
+    "config.js generated. Replace the old config.js in the project and redeploy.";
+});
+</script>
+</body>
+</html>
